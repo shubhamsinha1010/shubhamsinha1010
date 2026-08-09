@@ -71,6 +71,19 @@ flowchart LR
 | Poison message | Routed to DLQ |
 | LLM unavailable | Extractive RAG fallback so the endpoint stays demonstrable |
 
+**Performance** *(local Docker/Colima laptop demo, ~38k Wikipedia change docs — not cloud prod)*
+
+| Metric | Result |
+| --- | --- |
+| CDC → Elasticsearch | p50 **1.1s** / p95 **2.0s** |
+| Search p50 | **310 ms** (hybrid, warm) |
+| Search p95 | **1.6 s** (hybrid, warm) |
+| Index throughput | **~5 events/s** (peak ~6/s) |
+| RAG latency | **~0.8–1.0 s** |
+| Replay throughput | **~4–6 events/s** *(same pipeline rate)* |
+
+BM25-only is much cheaper (p50 ~27 ms); hybrid cost is mostly query embedding. Pipeline keeps up (ingest ≈ CDC ≈ index, DLQ ~0).
+
 ---
 
 ### Other projects
