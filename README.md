@@ -1,26 +1,24 @@
 <h1 align="center">Hi, I'm Shubham Sinha 👋</h1>
 
 <p align="center">
-  <b>Python Backend &amp; AI Engineer</b> — I build systems that <b>search, sync &amp; scale.</b>
+  <b>Python Backend &amp; AI Engineer</b><br/>
+  I build systems that <b>search, sync &amp; scale</b>.
 </p>
 
 <p align="center">
-  <a href="https://shubhamsinha1010.github.io/"><img src="https://img.shields.io/badge/Portfolio-shubhamsinha1010.github.io-c7f94b?style=for-the-badge&logo=googlechrome&logoColor=0a0a0b&labelColor=101013" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/shubham010/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=101013" alt="LinkedIn" /></a>
-  <a href="https://leetcode.com/u/sinhashubham1911/"><img src="https://img.shields.io/badge/LeetCode-Solve-FFA116?style=for-the-badge&logo=leetcode&logoColor=white&labelColor=101013" alt="LeetCode" /></a>
-  <a href="mailto:sinhashubham1911@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=101013" alt="Email" /></a>
+  <a href="https://shubhamsinha1010.github.io/">Portfolio</a> ·
+  <a href="https://www.linkedin.com/in/shubham010/">LinkedIn</a> ·
+  <a href="mailto:sinhashubham1911@gmail.com">Email</a> ·
+  <a href="https://shubhamsinha1010.github.io/assets/Shubham_Resume.pdf">Resume</a>
 </p>
 
 ---
 
-### 👨‍💻 About me
+### About
 
 Python backend &amp; AI engineer with **5+ years** building fast APIs, search infrastructure, and real-time data pipelines — and shipping ML into products, from catalog classification to RAG.
 
-- 🔭 Currently at **Numerator**, optimizing billion-row BI query paths and running a Django REST + Elasticsearch service.
-- ⚡ I care about correctness under concurrency, tight types, and systems you can reason about at 2am.
-- 🧩 Comfortable across the stack: streaming CDC, search relevance, event-driven services, and observability.
-- 📫 Reach me at **sinhashubham1911@gmail.com** — I usually reply within a day.
+I care about correctness under concurrency, tight types, and systems you can reason about at 2am.
 
 ```text
 50%   higher analytical throughput on a billion-row store
@@ -28,68 +26,75 @@ Python backend &amp; AI engineer with **5+ years** building fast APIs, search in
 19M+  users served on payments infrastructure
 ```
 
----
-
-### 🚀 Featured projects
-
-| Project | What it is | Stack |
-| --- | --- | --- |
-| **[PulseSearch](https://github.com/shubhamsinha1010/pulsesearch-cdc-rag)** · [case study](https://shubhamsinha1010.github.io/work/pulsesearch.html) | Real-time, AI-native search over a live firehose — CDC → hybrid BM25 + kNN (RRF) → grounded RAG, with Prometheus/Grafana SLOs | `FastAPI` · `Debezium` · `Kafka` · `Elasticsearch` · `Groq` |
-| **[CricLot](https://github.com/shubhamsinha1010/CricLot)** · [case study](https://shubhamsinha1010.github.io/work/criclot.html) | Live cricket player auction platform — server-authoritative engine with real-time WebSocket bidding across host/team/display consoles | `FastAPI` · `Next.js` · `WebSockets` · `SQLAlchemy` |
-| **[Catalog Search Platform](https://shubhamsinha1010.github.io/work/catalog-search.html)** | Product search where a Hugging Face classifier auto-lands new products under the right facets on ingest (+23% attribution) | `FastAPI` · `Elasticsearch` · `Hugging Face` |
-| **[CDC Search Sync](https://shubhamsinha1010.github.io/work/cdc-search-sync.html)** | Replaced overnight reindexes with idempotent, replayable near real-time MySQL → Elasticsearch sync | `Debezium` · `Kafka` · `Elasticsearch` |
+**Currently**
+- **At Numerator:** scaling analytical query paths and running a Django REST + Elasticsearch service
+- **Outside work:** building PulseSearch — CDC, hybrid retrieval, grounded RAG, and observability
 
 ---
 
-### 🛠️ Tech stack
+### Featured: PulseSearch
 
-**Languages**
+Real-time search over a continuously changing MySQL dataset — CDC-driven indexing, hybrid BM25 + vector retrieval (RRF), and grounded RAG with measurable SLOs.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+[Case study](https://shubhamsinha1010.github.io/work/pulsesearch.html) · [Source](https://github.com/shubhamsinha1010/pulsesearch-cdc-rag) · [DeepWiki](https://deepwiki.com/shubhamsinha1010/pulsesearch-cdc-rag)
 
-**Backend &amp; Data**
+```mermaid
+flowchart LR
+  MySQL[("MySQL")] --> Debezium[Debezium]
+  Debezium --> Kafka[Kafka]
+  Kafka --> Worker[Sync worker]
+  Worker --> ES[("Elasticsearch")]
+  ES --> RRF[BM25 + kNN → RRF]
+  RRF --> RAG[Grounded RAG]
+  Kafka -.-> DLQ[DLQ / replay]
+```
 
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Debezium](https://img.shields.io/badge/Debezium-403C3B?style=flat-square&logo=redhat&logoColor=white)
-![Celery](https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+**Why these choices**
 
-**AI / ML**
+| Decision | Why |
+| --- | --- |
+| Debezium | Capture DB changes without changing application writes |
+| Kafka | Durable, replayable event stream |
+| Elasticsearch | Low-latency lexical + vector retrieval |
+| App-level RRF | Fuse BM25 + kNN without a paid Elastic tier; ranking stays explicit |
+| Version guards | Reject stale/out-of-order CDC mutations (`external_gte`) |
+| DLQ | Isolate poison messages without wedging the pipeline |
 
-![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![spaCy](https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white)
-![RAG](https://img.shields.io/badge/RAG-c7f94b?style=flat-square&logoColor=black)
+**Failure modes I designed for**
 
-**Cloud &amp; Delivery**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+| Scenario | Behavior |
+| --- | --- |
+| Duplicate CDC event | Idempotent, version-guarded upsert |
+| Out-of-order event | Stale mutation rejected |
+| Elasticsearch down | Kafka retains events for replay |
+| Consumer crash | Resume without silently dropping work |
+| Poison message | Routed to DLQ |
+| LLM unavailable | Extractive RAG fallback so the endpoint stays demonstrable |
 
 ---
 
-### 📊 GitHub stats
+### Other projects
+
+| Project | What it is |
+| --- | --- |
+| **[CricLot](https://github.com/shubhamsinha1010/CricLot)** · [case study](https://shubhamsinha1010.github.io/work/criclot.html) | Live cricket auction platform — server-authoritative bidding over WebSockets across host / team / display consoles |
+| **[Catalog Search](https://shubhamsinha1010.github.io/work/catalog-search.html)** | Product search where a Hugging Face classifier auto-lands new products under the right facets on ingest (+23% attribution) |
+| **[CDC Search Sync](https://shubhamsinha1010.github.io/work/cdc-search-sync.html)** | Replaced overnight reindexes with idempotent, replayable near-real-time MySQL → Elasticsearch sync |
+
+---
+
+### Engineering focus
+
+| Area | Tools |
+| --- | --- |
+| Distributed systems | Kafka · Debezium · Celery · WebSockets |
+| Search & retrieval | Elasticsearch · BM25 · Vector kNN · RRF · RAG |
+| Backend | Python · FastAPI · Django · PostgreSQL · MySQL |
+| AI / ML | Hugging Face · Transformers · spaCy · LLMs |
+| Delivery | Docker · AWS · Terraform · Prometheus · Grafana |
+
+---
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=shubhamsinha1010&show_icons=true&hide_border=true&bg_color=0a0a0b&title_color=c7f94b&icon_color=c7f94b&text_color=a1a1aa" alt="Shubham's GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=shubhamsinha1010&layout=compact&hide_border=true&bg_color=0a0a0b&title_color=c7f94b&text_color=a1a1aa&langs_count=8" alt="Top languages" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=shubhamsinha1010&hide_border=true&background=0a0a0b&ring=c7f94b&fire=c7f94b&currStreakLabel=c7f94b&stroke=c7f94b&sideLabels=a1a1aa&dates=8a8a95&currStreakNum=f4f4f5&sideNums=f4f4f5&titleColor=c7f94b" alt="GitHub streak" />
-</p>
-
----
-
-<p align="center">
-  <i>Open to Python backend &amp; AI engineer roles — let's build something fast.</i>
+  Open to <b>Python backend &amp; AI engineer</b> roles — I usually reply within a day.
 </p>
