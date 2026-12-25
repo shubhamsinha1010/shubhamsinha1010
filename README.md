@@ -1,113 +1,72 @@
-<h1 align="center">Hi, I'm Shubham Sinha 👋</h1>
-
 <p align="center">
-  <b>Python Backend &amp; AI Engineer</b><br/>
-  I build systems that <b>search, sync &amp; scale</b>.
+  <a href="https://shubhamsinha1010.github.io/"><img src="assets/banner.png" width="100%" alt="Hi, I'm Shubham. I build search and data pipelines that keep up."></a>
 </p>
 
 <p align="center">
-  <a href="https://shubhamsinha1010.github.io/">Portfolio</a> ·
-  <a href="https://www.linkedin.com/in/shubham010/">LinkedIn</a> ·
-  <a href="mailto:sinhashubham1911@gmail.com">Email</a> ·
-  <a href="https://shubhamsinha1010.github.io/assets/Shubham_Resume.pdf">Resume</a>
+  <b>Python Backend &amp; AI Engineer</b> · 5+ years · Remote, India
 </p>
 
----
+<p align="center">
+  <a href="https://shubhamsinha1010.github.io/"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://shubhamsinha1010.github.io/assets/Shubham_Resume.pdf"><b>Resume</b></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/shubham010/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="mailto:sinhashubham1911@gmail.com"><b>Email</b></a>
+</p>
 
-### About
+I work on search and data-heavy services at **Numerator**. Before that, I built payment features at **Inexture**. I care about code that stays correct when many things happen at once, and systems you can still understand at 2 a.m.
 
-Python backend &amp; AI engineer with **5+ years** building fast APIs, search infrastructure, and real-time data pipelines — and shipping ML into products, from catalog classification to RAG.
+### Impact at work
 
-I care about correctness under concurrency, tight types, and systems you can reason about at 2am.
+| | |
+| ---: | :--- |
+| **< 60 s** | for a database change to reach search, down from overnight ([case study](https://shubhamsinha1010.github.io/work/cdc-search-sync.html)) |
+| **+25%** | throughput on billion-row reporting queries |
+| **+23%** | accuracy in brand and category tagging ([case study](https://shubhamsinha1010.github.io/work/catalog-search.html)) |
+| **50K / month** | UPI deposits through a flow I built for a crypto wallet with 19M+ users |
 
-```text
-50%   higher analytical throughput on a billion-row store
-<60s  MySQL → Elasticsearch sync via CDC (from ~12h reindexes)
-19M+  users served on payments infrastructure
-```
+## Featured projects
 
-**Currently**
-- **At Numerator:** scaling analytical query paths and running a Django REST + Elasticsearch service
-- **Outside work:** building PulseSearch — CDC, hybrid retrieval, grounded RAG, and observability
+### PulseSearch
 
----
+Search over data that never stops changing. MySQL changes stream through Debezium and Kafka into Elasticsearch, which serves hybrid search and a RAG assistant that cites its sources.
 
-### Featured: PulseSearch
+<a href="https://shubhamsinha1010.github.io/work/pulsesearch.html"><img src="assets/pulsesearch.png" width="100%" alt="PulseSearch interface: hybrid search results for &quot;Science&quot; on the left, a live stream of database changes on the right"></a>
 
-Real-time search over a continuously changing MySQL dataset — CDC-driven indexing, hybrid BM25 + vector retrieval (RRF), and grounded RAG with measurable SLOs.
+- **Fresh:** a change is searchable in 1.1 s at p50 and 2.0 s at p95, measured on my laptop with about 38k documents.
+- **Correct:** version checks reject stale events, and a 100K-event replay produced zero duplicates.
+- **Resilient:** bad messages go to a dead-letter queue, so they don't block the stream.
 
-[Case study](https://shubhamsinha1010.github.io/work/pulsesearch.html) · [Source](https://github.com/shubhamsinha1010/pulsesearch-cdc-rag) · [DeepWiki](https://deepwiki.com/shubhamsinha1010/pulsesearch-cdc-rag)
+[Case study](https://shubhamsinha1010.github.io/work/pulsesearch.html) · [Code](https://github.com/shubhamsinha1010/pulsesearch-cdc-rag) · [Architecture wiki](https://deepwiki.com/shubhamsinha1010/pulsesearch-cdc-rag)
 
-```mermaid
-flowchart LR
-  MySQL[("MySQL")] --> Debezium[Debezium]
-  Debezium --> Kafka[Kafka]
-  Kafka --> Worker[Sync worker]
-  Worker --> ES[("Elasticsearch")]
-  ES --> RRF[BM25 + kNN → RRF]
-  RRF --> RAG[Grounded RAG]
-  Kafka -.-> DLQ[DLQ / replay]
-```
+### Incident Commander
 
-**Why these choices**
+An on-call assistant built on LangGraph. Four agents investigate an alert in parallel, a planner proposes a fix, and nothing risky runs until an engineer approves it. It found the root cause in 8 of 10 simulated incidents.
 
-| Decision | Why |
-| --- | --- |
-| Debezium | Capture DB changes without changing application writes |
-| Kafka | Durable, replayable event stream |
-| Elasticsearch | Low-latency lexical + vector retrieval |
-| App-level RRF | Fuse BM25 + kNN without a paid Elastic tier; ranking stays explicit |
-| Version guards | Reject stale/out-of-order CDC mutations (`external_gte`) |
-| DLQ | Isolate poison messages without wedging the pipeline |
+[Case study](https://shubhamsinha1010.github.io/work/incident-commander.html) · [Code](https://github.com/shubhamsinha1010/Incident-Commander)
 
-**Failure modes I designed for**
+### CricLot
 
-| Scenario | Behavior |
-| --- | --- |
-| Duplicate CDC event | Idempotent, version-guarded upsert |
-| Out-of-order event | Stale mutation rejected |
-| Elasticsearch down | Kafka retains events for replay |
-| Consumer crash | Resume without silently dropping work |
-| Poison message | Routed to DLQ |
-| LLM unavailable | Extractive RAG fallback so the endpoint stays demonstrable |
+A live cricket auction app where the server controls the clock, the budgets and the squads. In a load test with 50 connected screens, each one got every bid within 16 ms of the first (p95).
 
-**Performance** *(local Docker/Colima laptop demo, ~38k Wikipedia change docs — not cloud prod)*
+[Case study](https://shubhamsinha1010.github.io/work/criclot.html) · [Code](https://github.com/shubhamsinha1010/CricLot)
 
-| Metric | Result |
-| --- | --- |
-| CDC → Elasticsearch | p50 **1.1s** / p95 **2.0s** |
-| Search p50 | **310 ms** (hybrid, warm) |
-| Search p95 | **1.6 s** (hybrid, warm) |
-| Index throughput | **~5 events/s** (peak ~6/s) |
-| RAG latency | **~0.8–1.0 s** |
-| Replay throughput | **~4–6 events/s** *(same pipeline rate)* |
+### Also worth a look
 
-BM25-only is much cheaper (p50 ~27 ms); hybrid cost is mostly query embedding. Pipeline keeps up (ingest ≈ CDC ≈ index, DLQ ~0).
+- **[arena-onsale](https://github.com/shubhamsinha1010/arena-onsale):** a ticket sale backend with a waiting room, seat holds and idempotent payments, designed never to oversell.
+- **[agent-loop](https://github.com/shubhamsinha1010/agent-loop):** an LLM agent built from scratch, with no framework. The core loop is about 100 lines of Python.
+- **[double-payment-example](https://github.com/shubhamsinha1010/double-payment-example):** how to stop double bookings and double payments with idempotency keys and database constraints.
 
----
+## Toolbox
 
-### Other projects
-
-| Project | What it is |
-| --- | --- |
-| **[CricLot](https://github.com/shubhamsinha1010/CricLot)** · [case study](https://shubhamsinha1010.github.io/work/criclot.html) | Live cricket auction platform — server-authoritative bidding over WebSockets across host / team / display consoles |
-| **[Catalog Search](https://shubhamsinha1010.github.io/work/catalog-search.html)** | Product search where a Hugging Face classifier auto-lands new products under the right facets on ingest (+23% attribution) |
-| **[CDC Search Sync](https://shubhamsinha1010.github.io/work/cdc-search-sync.html)** | Replaced overnight reindexes with idempotent, replayable near-real-time MySQL → Elasticsearch sync |
-
----
-
-### Engineering focus
-
-| Area | Tools |
-| --- | --- |
-| Distributed systems | Kafka · Debezium · Celery · WebSockets |
-| Search & retrieval | Elasticsearch · BM25 · Vector kNN · RRF · RAG |
-| Backend | Python · FastAPI · Django · PostgreSQL · MySQL |
-| AI / ML | Hugging Face · Transformers · spaCy · LLMs |
-| Delivery | Docker · AWS · Terraform · Prometheus · Grafana |
+| | |
+| :--- | :--- |
+| **Backend** | Python, Django, FastAPI, Celery, PostgreSQL, MySQL, Redis |
+| **Search and streaming** | Elasticsearch, Kafka, Debezium, RabbitMQ |
+| **AI** | LangGraph, LangChain, Hugging Face, spaCy, RAG |
+| **Cloud and delivery** | AWS, Terraform, Docker, Kubernetes, GitHub Actions, Grafana, Prometheus |
 
 ---
 
 <p align="center">
-  Open to <b>Python backend &amp; AI engineer</b> roles — I usually reply within a day.
+  Open to <b>backend and AI engineer</b> roles. <a href="mailto:sinhashubham1911@gmail.com">Email me</a>, I usually reply within a day.
 </p>
