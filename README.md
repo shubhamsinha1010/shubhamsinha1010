@@ -17,11 +17,11 @@ I work on search and data-heavy services at **Numerator**. Before that, I built 
 
 ### Impact at work
 
-| | |
+| Result | What changed |
 | ---: | :--- |
 | **< 60 s** | for a database change to reach search, down from overnight ([case study](https://shubhamsinha1010.github.io/work/cdc-search-sync.html)) |
-| **+25%** | throughput on billion-row reporting queries |
-| **+23%** | accuracy in brand and category tagging ([case study](https://shubhamsinha1010.github.io/work/catalog-search.html)) |
+| **+25%** | more throughput on billion-row reporting queries |
+| **+23%** | more accurate brand and category tagging ([case study](https://shubhamsinha1010.github.io/work/catalog-search.html)) |
 | **50K / month** | UPI deposits through a flow I built for a crypto wallet with 19M+ users |
 
 ## Featured projects
@@ -58,7 +58,7 @@ A live cricket auction app where the server controls the clock, the budgets and 
 
 ## Toolbox
 
-| | |
+| Area | Tools |
 | :--- | :--- |
 | **Backend** | Python, Django, FastAPI, Celery, PostgreSQL, MySQL, Redis |
 | **Search and streaming** | Elasticsearch, Kafka, Debezium, RabbitMQ |
